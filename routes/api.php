@@ -6,7 +6,7 @@ use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\ProductController;
 use App\Http\Controllers\Api\CartController;
-
+use App\Http\Controllers\Api\OrderController;
 /*
 |--------------------------------------------------------------------------
 | Authentication
@@ -56,6 +56,13 @@ Route::middleware('auth:api')->group(function () {
 
     Route::delete('/cart', [CartController::class, 'clear']);
 
+
+
+    Route::post('/orders/checkout', [OrderController::class, 'checkout']);
+
+    Route::get('/orders', [OrderController::class, 'index']);
+
+    Route::get('/orders/{order}', [OrderController::class, 'show']);
     /*
     |--------------------------------------------------------------------------
     | Admin
