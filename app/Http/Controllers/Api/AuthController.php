@@ -8,7 +8,7 @@ use App\Http\Requests\RegisterRequest;
 use App\Models\User;
 use App\Traits\ApiResponse;
 use Illuminate\Support\Facades\Hash;
-
+use App\Http\Requests\UpdateProfileRequest;
 class AuthController extends Controller
 {
     use ApiResponse;
@@ -49,17 +49,17 @@ class AuthController extends Controller
         return $this->success(auth('api')->user(),'Profile');
     }
 
-    public function updateProfile(RegisterRequest $request)
-    {
-        $user=auth('api')->user();
+    public function updateProfile(UpdateProfileRequest $request)
+{
+    $user = auth('api')->user();
 
-        $user->update([
-            'name'=>$request->name,
-            'email'=>$request->email,
-        ]);
+    $user->update($request->validated());
 
-        return $this->success($user,'Profile updated');
-    }
+    return $this->success(
+        $user,
+        'Profile updated successfully.'
+    );
+}
 
     public function logout()
     {

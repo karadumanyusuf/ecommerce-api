@@ -38,6 +38,7 @@ Route::middleware('auth:api')->group(function () {
 
     // Auth
     Route::get('/profile', [AuthController::class, 'profile']);
+    Route::put('/profile', [AuthController::class, 'updateProfile']);
     Route::post('/logout', [AuthController::class, 'logout']);
 
     /*

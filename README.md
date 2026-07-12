@@ -1,59 +1,317 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Ecommerce API
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+A RESTful E-Commerce API built with **Laravel 12** following REST principles.  
+The project includes JWT Authentication, Role-Based Authorization, Product & Category Management, Shopping Cart, Checkout, and Order Management.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+# Technologies
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- Laravel 12
+- PHP 8.2
+- PostgreSQL
+- Docker
+- JWT Authentication
+- REST API
+- Postman
+- Git & GitHub
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+---
 
-## Learning Laravel
+# Features
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+- JWT Authentication
+- User Registration & Login
+- User Profile
+- Update Profile
+- Role-Based Authorization (Admin/User)
+- Category CRUD
+- Product CRUD
+- Product Search
+- Product Filtering
+- Product Pagination
+- Shopping Cart
+- Checkout
+- Order History
+- Form Request Validation
+- API Resources
+- Service Layer Architecture
+- PostgreSQL Database
+- Docker Support
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+---
 
-## Laravel Sponsors
+# Installation
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+## 1. Clone Repository
 
-### Premium Partners
+```bash
+git clone https://github.com/karadumanyusuf/ecommerce-api.git
+```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+```bash
+cd ecommerce-api
+```
 
-## Contributing
+---
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## 2. Install Dependencies
 
-## Code of Conduct
+```bash
+composer install
+```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## 3. Copy Environment File
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+```bash
+cp .env.example .env
+```
 
-## License
+---
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+## 4. Generate Application Key
+
+```bash
+php artisan key:generate
+```
+
+---
+
+## 5. Generate JWT Secret
+
+```bash
+php artisan jwt:secret
+```
+
+---
+
+## 6. Start PostgreSQL (Docker)
+
+```bash
+docker compose up -d
+```
+
+If your Docker version uses the old syntax:
+
+```bash
+docker-compose up -d
+```
+
+Verify that the container is running:
+
+```bash
+docker ps
+```
+
+---
+
+## 7. Run Migrations & Seeders
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+---
+
+## 8. Start Laravel
+
+```bash
+php artisan serve
+```
+
+Laravel will run at
+
+```
+http://127.0.0.1:8000
+```
+
+---
+
+# Authentication
+
+The API uses **JWT Authentication**.
+
+## Register
+
+```
+POST /api/register
+```
+
+## Login
+
+```
+POST /api/login
+```
+
+After logging in, use the returned token for protected routes.
+
+Example:
+
+```
+Authorization: Bearer YOUR_TOKEN
+```
+
+---
+
+# Sample Users
+
+## Admin
+
+```
+Email: admin@test.com
+Password: 12345678
+```
+
+---
+
+## User
+
+```
+Email: user@test.com
+Password: 12345678
+```
+
+---
+
+# API Endpoints
+
+## Authentication
+
+| Method | Endpoint      |
+| ------ | ------------- |
+| POST   | /api/register |
+| POST   | /api/login    |
+| GET    | /api/profile  |
+| PUT    | /api/profile  |
+| POST   | /api/logout   |
+
+---
+
+## Categories
+
+| Method | Endpoint             |
+| ------ | -------------------- |
+| GET    | /api/categories      |
+| GET    | /api/categories/{id} |
+| POST   | /api/categories      |
+| PUT    | /api/categories/{id} |
+| DELETE | /api/categories/{id} |
+
+---
+
+## Products
+
+| Method | Endpoint           |
+| ------ | ------------------ |
+| GET    | /api/products      |
+| GET    | /api/products/{id} |
+| POST   | /api/products      |
+| PUT    | /api/products/{id} |
+| DELETE | /api/products/{id} |
+
+### Search Example
+
+```
+GET /api/products?search=iphone
+```
+
+### Category Filter
+
+```
+GET /api/products?category_id=1
+```
+
+### Price Filter
+
+```
+GET /api/products?min_price=1000&max_price=5000
+```
+
+### Pagination
+
+```
+GET /api/products?limit=10&page=2
+```
+
+---
+
+## Cart
+
+| Method | Endpoint             |
+| ------ | -------------------- |
+| GET    | /api/cart            |
+| POST   | /api/cart/items      |
+| PUT    | /api/cart/items/{id} |
+| DELETE | /api/cart/items/{id} |
+| DELETE | /api/cart            |
+
+---
+
+## Orders
+
+| Method | Endpoint             |
+| ------ | -------------------- |
+| POST   | /api/orders/checkout |
+| GET    | /api/orders          |
+| GET    | /api/orders/{id}     |
+
+---
+
+# Project Structure
+
+```
+app/
+ ├── Http/
+ │   ├── Controllers/
+ │   ├── Requests/
+ │   └── Resources/
+ ├── Models/
+ ├── Services/
+ └── Traits/
+
+database/
+ ├── migrations/
+ └── seeders/
+
+routes/
+ └── api.php
+```
+
+---
+
+# Security
+
+- JWT Authentication
+- Role-Based Authorization
+- Laravel Form Request Validation
+- SQL Injection Protection (Eloquent ORM)
+- Password Hashing
+- Route Middleware
+- Database Transactions during Checkout
+
+---
+
+# Testing
+
+The project was tested using **Postman**.
+
+Included:
+
+- Authentication
+- Categories
+- Products
+- Cart
+- Checkout
+- Orders
+
+---
+
+# Author
+
+**Yusuf Karaduman**
+
+GitHub:
+
+https://github.com/karadumanyusuf

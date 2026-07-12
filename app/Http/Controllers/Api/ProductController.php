@@ -22,8 +22,8 @@ class ProductController extends Controller
             $query->where('name', 'ILIKE', '%' . $request->search . '%');
         }
 
-        if ($request->filled('category')) {
-            $query->where('category_id', $request->category);
+        if ($request->filled('category_id')) {
+            $query->where('category_id', $request->category_id);
         }
 
         if ($request->filled('min_price')) {
@@ -36,7 +36,9 @@ class ProductController extends Controller
 
         return $this->success(
             ProductResource::collection(
-                $query->latest()->paginate(10)
+                $query->latest()->paginate(
+                    $request->get('limit', 10)
+                )
             ),
             'Products listed successfully.'
         );
