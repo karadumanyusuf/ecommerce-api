@@ -1,16 +1,17 @@
 # Ecommerce API
 
-A RESTful E-Commerce API built with **Laravel 12** following REST principles.  
-The project includes JWT Authentication, Role-Based Authorization, Product & Category Management, Shopping Cart, Checkout, and Order Management.
+A RESTful E-Commerce API built with **Laravel 12** following REST principles.
+
+This project provides a complete backend solution for an e-commerce application including authentication, product management, shopping cart, checkout, and order management.
 
 ---
 
-# Technologies
+# Tech Stack
 
 - Laravel 12
 - PHP 8.2
 - PostgreSQL
-- Docker
+- Docker (PostgreSQL)
 - JWT Authentication
 - REST API
 - Postman
@@ -23,21 +24,21 @@ The project includes JWT Authentication, Role-Based Authorization, Product & Cat
 - JWT Authentication
 - User Registration & Login
 - User Profile
-- Update Profile
+- Profile Update
 - Role-Based Authorization (Admin/User)
 - Category CRUD
 - Product CRUD
 - Product Search
 - Product Filtering
 - Product Pagination
-- Shopping Cart
-- Checkout
+- Shopping Cart Management
+- Checkout System
 - Order History
 - Form Request Validation
 - API Resources
 - Service Layer Architecture
 - PostgreSQL Database
-- Docker Support
+- Dockerized PostgreSQL
 
 ---
 
@@ -87,19 +88,18 @@ php artisan jwt:secret
 
 ---
 
-## 6. Start PostgreSQL (Docker)
+## 6. Run PostgreSQL with Docker
 
 ```bash
-docker compose up -d
+docker run --name ecommerce-postgres ^
+-p 5432:5432 ^
+-e POSTGRES_DB=ecommerce_api ^
+-e POSTGRES_USER=postgres ^
+-e POSTGRES_PASSWORD=postgres123 ^
+-d postgres:17
 ```
 
-If your Docker version uses the old syntax:
-
-```bash
-docker-compose up -d
-```
-
-Verify that the container is running:
+Verify the container:
 
 ```bash
 docker ps
@@ -107,7 +107,22 @@ docker ps
 
 ---
 
-## 7. Run Migrations & Seeders
+## 7. Configure Database
+
+Update your `.env` file.
+
+```env
+DB_CONNECTION=pgsql
+DB_HOST=127.0.0.1
+DB_PORT=5432
+DB_DATABASE=ecommerce_api
+DB_USERNAME=postgres
+DB_PASSWORD=postgres123
+```
+
+---
+
+## 8. Run Migrations & Seeders
 
 ```bash
 php artisan migrate:fresh --seed
@@ -115,13 +130,13 @@ php artisan migrate:fresh --seed
 
 ---
 
-## 8. Start Laravel
+## 9. Start Laravel
 
 ```bash
 php artisan serve
 ```
 
-Laravel will run at
+Application URL
 
 ```
 http://127.0.0.1:8000
@@ -145,7 +160,7 @@ POST /api/register
 POST /api/login
 ```
 
-After logging in, use the returned token for protected routes.
+Use the returned token for protected routes.
 
 Example:
 
@@ -211,19 +226,19 @@ Password: 12345678
 | PUT    | /api/products/{id} |
 | DELETE | /api/products/{id} |
 
-### Search Example
+### Search
 
 ```
 GET /api/products?search=iphone
 ```
 
-### Category Filter
+### Filter by Category
 
 ```
 GET /api/products?category_id=1
 ```
 
-### Price Filter
+### Filter by Price
 
 ```
 GET /api/products?min_price=1000&max_price=5000
@@ -237,7 +252,7 @@ GET /api/products?limit=10&page=2
 
 ---
 
-## Cart
+## Shopping Cart
 
 | Method | Endpoint             |
 | ------ | -------------------- |
@@ -263,21 +278,54 @@ GET /api/products?limit=10&page=2
 
 ```
 app/
- ├── Http/
- │   ├── Controllers/
- │   ├── Requests/
- │   └── Resources/
- ├── Models/
- ├── Services/
- └── Traits/
+├── Http/
+│   ├── Controllers/
+│   ├── Middleware/
+│   ├── Requests/
+│   └── Resources/
+├── Models/
+├── Services/
+└── Traits/
 
 database/
- ├── migrations/
- └── seeders/
+├── migrations/
+├── seeders/
+└── factories/
 
 routes/
- └── api.php
+└── api.php
 ```
+
+---
+
+# Database
+
+The project uses **PostgreSQL**.
+
+A SQL dump is included for quick database restoration.
+
+```
+ecommerce_api.sql
+```
+
+---
+
+# Postman Collection
+
+The complete API collection is included.
+
+```
+Ecommerce_API.postman_collection.json
+```
+
+It contains requests for:
+
+- Authentication
+- Categories
+- Products
+- Shopping Cart
+- Checkout
+- Orders
 
 ---
 
@@ -286,7 +334,7 @@ routes/
 - JWT Authentication
 - Role-Based Authorization
 - Laravel Form Request Validation
-- SQL Injection Protection (Eloquent ORM)
+- SQL Injection Protection (Eloquent ORM & Query Builder)
 - Password Hashing
 - Route Middleware
 - Database Transactions during Checkout
@@ -295,9 +343,9 @@ routes/
 
 # Testing
 
-The project was tested using **Postman**.
+The API was tested using **Postman**.
 
-Included:
+Test coverage includes:
 
 - Authentication
 - Categories
@@ -308,10 +356,25 @@ Included:
 
 ---
 
+# Future Improvements
+
+- Product Image Upload
+- Refresh Token Support
+- Email Verification
+- Password Reset
+- API Rate Limiting
+- Swagger / OpenAPI Documentation
+
+---
+
 # Author
 
 **Yusuf Karaduman**
 
-GitHub:
+GitHub
 
 https://github.com/karadumanyusuf
+
+Repository
+
+https://github.com/karadumanyusuf/ecommerce-api
